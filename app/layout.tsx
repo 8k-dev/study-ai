@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { InstallGate } from "@/components/pwa/install-gate";
 import "./globals.css";
 
 const inter = Inter({
@@ -86,7 +87,7 @@ export default async function RootLayout({
     <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.variable} ${jakarta.variable} min-h-dvh antialiased`}>
         <LanguageProvider initialLang={lang}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider><InstallGate>{children}</InstallGate></ThemeProvider>
         </LanguageProvider>
       </body>
     </html>

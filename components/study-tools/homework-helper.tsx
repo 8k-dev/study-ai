@@ -24,6 +24,7 @@ import { Field, Select, Textarea } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToolDemoNotice } from "@/components/study-tools/tool-demo-notice";
 import { GRADES_BY_LEVEL, SUBJECTS } from "@/lib/constants";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const MAX_SIZE = 10 * 1024 * 1024;
@@ -181,6 +182,7 @@ const explanationSteps = [
 
 export function HomeworkHelper() {
   const { student } = useStudent();
+  const { lang, t } = useI18n();
   const baseId = useId();
   const [question, setQuestion] = useState("");
   const [subject, setSubject] = useState<string>("Mathematics");
@@ -193,6 +195,7 @@ export function HomeworkHelper() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [aiExplanation, setAiExplanation] = useState("");
 
   const grades = GRADES_BY_LEVEL[student.level];
 
@@ -228,21 +231,33 @@ export function HomeworkHelper() {
   async function handleGenerate() {
     setError("");
     setCopied(false);
+    setAiExplanation("");
     if (!question.trim() && !image && !document) {
-      setError("Add a question, a photo or a file so StudyAI has something to work with.");
+      setError(t("Add a question, a photo or a file so StudyAI has something to work with.", "???????? ??? ???????, ?????????? ? ?????? ???? ?? StudyAI ?? ???? ?????."));
       return;
     }
     setLoading(true);
     setResult(false);
-    await new Promise((resolve) => setTimeout(resolve, 1400));
-    setResult(true);
-    setLoading(false);
+    try {
+      const res = await fetch("/api/ai/homework", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, subject, grade, lang }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || typeof json.content !== "string") throw new Error(json.error || "AI error");
+      setAiExplanation(json.content);
+      setResult(true);
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      setResult(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function copyExplanation() {
-    const text = `StudyAI demo explanation\n\n${explanationSteps
-      .map((step, index) => `${index + 1}. ${step.title}\n${step.body}`)
-      .join("\n\n")}`;
+    const text = aiExplanation || `StudyAI demo explanation\n\n${explanationSteps.map((step, index) => `${index + 1}. ${step.title}\n${step.body}`).join("\n\n")}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -434,13 +449,16 @@ export function HomeworkHelper() {
                   <Lightbulb className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[12.5px] font-semibold">Factorising a quadratic</p>
+                  <p className="text-[12.5px] font-semibold">{aiExplanation ? t("AI explanation", "??????? AI") : "Factorising a quadratic"}</p>
                   <p className="text-[10px] text-muted-foreground">
-                    Worked method · sample structure
+                    {aiExplanation ? t("Generated for your question", "????????????? ??? ??? ??????? ???") : "Worked method ? sample structure"}
                   </p>
                 </div>
               </div>
 
+              {aiExplanation ? (
+                <div className="mt-3 whitespace-pre-wrap rounded-xl bg-muted/50 p-3 text-[11.5px] leading-relaxed text-foreground/90">{aiExplanation}</div>
+              ) : (
               <ol className="mt-3 space-y-3">
                 {explanationSteps.map((step, index) => (
                   <li key={step.title} className="flex gap-3">
@@ -456,6 +474,7 @@ export function HomeworkHelper() {
                   </li>
                 ))}
               </ol>
+              )}
 
               <div className="mt-4 rounded-xl border border-success/20 bg-success-soft p-3">
                 <p className="flex items-center gap-1.5 text-[11px] font-semibold text-success">

@@ -101,6 +101,7 @@ export function LessonSummariser() {
   const [result, setResult] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [aiSummary, setAiSummary] = useState("");
   const [meta, setMeta] = useState<{ length: Length; format: Format; language: SummaryLanguage }>({
     length: "Medium",
     format: "Bullet points",
@@ -127,6 +128,7 @@ export function LessonSummariser() {
 
   async function generate() {
     setError("");
+    setAiSummary("");
     if (mode === "text" && text.trim().length < 40) {
       setError("Add at least a few sentences (40 characters) to summarise.");
       return;
@@ -138,19 +140,33 @@ export function LessonSummariser() {
     setLoading(true);
     setResult(false);
     setMeta({ length, format, language });
-    await new Promise((resolve) => setTimeout(resolve, 1300));
-    setResult(true);
-    setLoading(false);
+    try {
+      const source = mode === "text" ? text : `Document: ${file?.name || "uploaded file"}. ${text ? `Notes: ${text}` : "Summarize the likely key points for a student based on the title/context provided."}`;
+      const res = await fetch("/api/ai/summarise", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: source, lang: language, length, format, includeTerms }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || typeof json.content !== "string") throw new Error(json.error || "AI error");
+      setAiSummary(json.content);
+      setResult(true);
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      setResult(true);
+    } finally {
+      setLoading(false);
+    }
   }
 
   const data = meta.language === "el" ? greek : english;
   const bulletCount = meta.length === "Short" ? 3 : meta.length === "Medium" ? 5 : 6;
 
-  const summaryText =
+  const demoSummaryText =
     meta.format === "Bullet points"
       ? data.bullets
           .slice(0, bulletCount)
-          .map((item) => `• ${item}`)
+          .map((item) => `? ${item}`)
           .join("\n")
       : meta.format === "Paragraph"
         ? data.paragraphs
@@ -160,6 +176,7 @@ export function LessonSummariser() {
             .slice(0, meta.length === "Short" ? 3 : meta.length === "Medium" ? 4 : 6)
             .map(([term, definition]) => `${term}: ${definition}`)
             .join("\n");
+  const summaryText = aiSummary || demoSummaryText;
 
   async function copySummary() {
     try {
@@ -491,15 +508,17 @@ export function LessonSummariser() {
               <div className="flex items-center gap-2">
                 <Badge variant="primary">
                   <Sparkles className="size-3" aria-hidden="true" />
-                  Sample summary
+                  {aiSummary ? (meta.language === "el" ? "?????? AI" : "AI summary") : "Sample summary"}
                 </Badge>
                 <span className="text-[10px] text-muted-foreground">
-                  {meta.language === "el" ? "Ελληνικά" : "English"} · demo content
+                  {aiSummary ? (meta.language === "el" ? "????????????? ?? AI" : "Generated with AI") : (meta.language === "el" ? "???????? ? demo content" : "English ? demo content")}
                 </span>
               </div>
 
               <div className="mt-4 flex-1">
-                {meta.format === "Bullet points" ? (
+                {aiSummary ? (
+                  <div className="whitespace-pre-wrap text-[12px] leading-[1.75] text-foreground/90">{aiSummary}</div>
+                ) : meta.format === "Bullet points" ? (
                   <ul className="space-y-2.5">
                     {data.bullets.slice(0, bulletCount).map((item) => (
                       <li key={item} className="flex gap-2.5 text-[12px] leading-relaxed">

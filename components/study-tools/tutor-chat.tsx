@@ -183,10 +183,10 @@ export function TutorChat() {
     );
   }
 
-  function send(raw?: string) {
+  async function send(raw?: string) {
     const text = (raw ?? input).trim();
     if (!text) {
-      setError(t("Type a question before sending.", "Γράψε μια ερώτηση πριν τη στείλεις."));
+      setError(t("Type a question before sending.", "????? ??? ??????? ???? ??? ????????."));
       inputRef.current?.focus();
       return;
     }
@@ -196,23 +196,24 @@ export function TutorChat() {
     setInput("");
     setTyping(true);
     const threadId = active.id;
-    appendMessage(threadId, {
-      id: uid("m"),
-      role: "user",
-      content: text,
-      createdAt: clock(),
-    });
+    const userMsg = { id: uid("m"), role: "user" as const, content: text, createdAt: clock() };
+    appendMessage(threadId, userMsg);
 
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      appendMessage(threadId, {
-        id: uid("m"),
-        role: "assistant",
-        content: demoReply(text, student.firstName, lang),
-        createdAt: clock(),
+    try {
+      const history = [...(active.messages || []), userMsg].map((m) => ({ role: m.role, content: m.content }));
+      const res = await fetch("/api/ai/tutor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history, lang }),
       });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || typeof json.content !== "string") throw new Error(json.error || "AI error");
+      appendMessage(threadId, { id: uid("m"), role: "assistant", content: json.content, createdAt: clock() });
+    } catch {
+      appendMessage(threadId, { id: uid("m"), role: "assistant", content: demoReply(text, student.firstName, lang), createdAt: clock() });
+    } finally {
       setTyping(false);
-    }, 1100);
+    }
   }
 
   function createThread() {

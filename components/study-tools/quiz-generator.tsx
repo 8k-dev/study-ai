@@ -74,14 +74,37 @@ export function QuizGenerator() {
     setLoading(true);
     setSubmitted(false);
     setAnswers({});
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    const selected = shuffle(bank).slice(0, count);
-    setQuiz(selected);
-    setMeta({ subject, grade, difficulty, requested: count, topic: topic.trim() });
-    setLoading(false);
-    setTimeout(() => {
-      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 60);
+    try {
+      const res = await fetch("/api/ai/quiz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject, grade, difficulty, count, lang, topic: topic.trim() }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !Array.isArray(json.questions) || json.questions.length === 0) {
+        throw new Error(json.error || "AI error");
+      }
+      const selected: QuizQuestion[] = json.questions.slice(0, count).map((q: any, i: number) => ({
+        id: q.id || `aiq-${Date.now()}-${i}`,
+        prompt: String(q.prompt || ""),
+        options: Array.isArray(q.options) ? q.options.slice(0, 4).map(String) : [],
+        correctIndex: Number.isInteger(q.correctIndex) ? q.correctIndex : 0,
+        explanation: String(q.explanation || ""),
+      })).filter((q: QuizQuestion) => q.prompt && q.options.length === 4);
+      if (selected.length === 0) throw new Error("No valid questions");
+      setQuiz(selected);
+      setMeta({ subject, grade, difficulty, requested: count, topic: topic.trim() });
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const selected = shuffle(bank).slice(0, count);
+      setQuiz(selected);
+      setMeta({ subject, grade, difficulty, requested: count, topic: topic.trim() });
+    } finally {
+      setLoading(false);
+      setTimeout(() => {
+        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   }
 
   function submit() {
