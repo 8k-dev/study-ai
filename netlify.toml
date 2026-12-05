@@ -1,6 +1,5 @@
 [build]
-  command = "npm run build"
-  publish = ".next"
+  command = "npx next build --webpack"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
