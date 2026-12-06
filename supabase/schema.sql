@@ -153,3 +153,12 @@ using (auth.uid() = user_id) with check (auth.uid() = user_id);
 drop policy if exists "study_sessions_owner" on public.study_sessions;
 create policy "study_sessions_owner" on public.study_sessions for all
 using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+
+-- Grants (required for PostgREST / Supabase client access)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.school_codes to anon, authenticated;
+grant select, insert, update, delete on public.planner_tasks to authenticated;
+grant select, insert, update, delete on public.homework_state to authenticated;
+grant select, insert, update, delete on public.study_sessions to authenticated;
