@@ -209,8 +209,20 @@ export function TutorChat() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok || typeof json.content !== "string") throw new Error(json.error || "AI error");
       appendMessage(threadId, { id: uid("m"), role: "assistant", content: json.content, createdAt: clock() });
-    } catch {
-      appendMessage(threadId, { id: uid("m"), role: "assistant", content: demoReply(text, student.firstName, lang), createdAt: clock() });
+    } catch (e: any) {
+      const msg = typeof e?.message === "string" ? e.message : "";
+      if (msg.includes("AI not configured")) {
+        appendMessage(threadId, { id: uid("m"), role: "assistant", content: demoReply(text, student.firstName, lang), createdAt: clock() });
+      } else {
+        appendMessage(threadId, {
+          id: uid("m"),
+          role: "assistant",
+          content: lang === "el"
+            ? `Συγγνώμη, δεν μπόρεσα να πάρω απάντηση από το AI αυτή τη στιγμή. ${msg ? `(${msg})` : "Δοκίμασε ξανά σε λίγο."}`
+            : `Sorry, I couldn't get an AI response right now. ${msg ? `(${msg})` : "Please try again in a moment."}`,
+          createdAt: clock(),
+        });
+      }
     } finally {
       setTyping(false);
     }

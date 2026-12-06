@@ -31,7 +31,14 @@ export async function chatCompletion(messages: { role: "system" | "user" | "assi
   }
 
   const json = (await res.json()) as any;
-  const content = json?.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("Empty AI response");
+  const message = json?.choices?.[0]?.message;
+  let content = message?.content;
+  if (Array.isArray(content)) {
+    content = content.map((p: any) => (typeof p === "string" ? p : p?.text ?? "")).join("");
+  }
+  if (typeof content !== "string" || !content.trim()) {
+    // Some reasoning models may return empty content when max_tokens is too low.
+    throw new Error("Empty AI response");
+  }
   return content.trim();
 }
