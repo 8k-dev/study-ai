@@ -31,70 +31,6 @@ function clock() {
   }).format(new Date());
 }
 
-function demoReply(input: string, firstName: string, lang: Lang) {
-  const question = input.toLowerCase();
-
-  if (question.includes("photosynthesis") || question.includes("φωτοσυνθ")) {
-    if (lang === "el") {
-      return `Σκέψου τη φωτοσύνθεση σαν μια συνταγή που εκτελούν τα φυτά με το φως του ήλιου, ${firstName}.\n\n**Τα υλικά:** διοξείδιο του άνθρακα από τον αέρα, νερό από το χώμα και ενέργεια από το φως.\n\n**Η διαδικασία:** οι χλωροπλάστες στα φύλλα αιχμαλωτίζουν το φως και μετατρέπουν τα υλικά σε γλυκόζη και οξυγόνο.\n\n**Η εξίσωση:** 6CO₂ + 6H₂O + φως → C₆H₁₂O₆ + 6O₂\n\n**Γιατί έχει σημασία:** η γλυκόζη αποθηκεύει την ενέργεια από την οποία εξαρτάται σχεδόν κάθε τροφική αλυσίδα. Θέλεις να δοκιμάσεις τις γνώσεις σου με μια γρήγορη ερώτηση;`;
-    }
-    return `Think of photosynthesis as a recipe that plants run using sunlight, ${firstName}.\n\n**The ingredients:** carbon dioxide from the air, water from the soil, and light energy from the sun.\n\n**The process:** chloroplasts in the leaves capture light and use it to turn those ingredients into glucose and oxygen.\n\n**The equation:** 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂\n\n**Why it matters:** glucose stores the energy that almost every food chain depends on. Want to test yourself with a quick question?`;
-  }
-
-  if (
-    question.includes("quadratic") ||
-    question.includes("equation") ||
-    question.includes("εξίσωσ") ||
-    question.includes("εξισωσ") ||
-    question.includes("τριώνυμ") ||
-    question.includes("τριωνυμ") ||
-    question.includes("τετραγων")
-  ) {
-    if (lang === "el") {
-      return `Ας το λύσουμε μαζί, ${firstName}. Για ένα τριώνυμο όπως x² − 5x + 6 = 0:\n\n**Βήμα 1 — Αναγνώρισε τη μορφή.** Ταιριάζει με ax² + bx + c = 0, όπου a = 1, b = −5, c = 6.\n\n**Βήμα 2 — Βρες δύο αριθμούς** που πολλαπλασιάζονται σε +6 και αθροίζονται σε −5. Είναι το −2 και το −3.\n\n**Βήμα 3 — Παραγοντοποίησε.** (x − 2)(x − 3) = 0.\n\n**Βήμα 4 — Λύσε κάθε παρένθεση.** x = 2 ή x = 3.\n\n**Έλεγχος:** 2² − 5(2) + 6 = 0 ✓ και 3² − 5(3) + 6 = 0 ✓.\n\nΔοκίμασε τώρα αυτό: x² − 7x + 12 = 0. Ποιοι δύο αριθμοί ταιριάζουν;`;
-    }
-    return `Let's solve it together, ${firstName}. For a quadratic like x² − 5x + 6 = 0:\n\n**Step 1 — Identify the form.** It matches ax² + bx + c = 0 with a = 1, b = −5, c = 6.\n\n**Step 2 — Find two numbers** that multiply to +6 and add to −5. Those are −2 and −3.\n\n**Step 3 — Factorise.** (x − 2)(x − 3) = 0.\n\n**Step 4 — Solve each bracket.** x = 2 or x = 3.\n\n**Check:** 2² − 5(2) + 6 = 0 ✓ and 3² − 5(3) + 6 = 0 ✓.\n\nTry this one next: x² − 7x + 12 = 0. What two numbers work?`;
-  }
-
-  if (
-    question.includes("study plan") ||
-    question.includes("exam") ||
-    question.includes("revision") ||
-    question.includes("πλάνο") ||
-    question.includes("πλανο") ||
-    question.includes("εξετάσ") ||
-    question.includes("εξετασ") ||
-    question.includes("επανάληψ") ||
-    question.includes("επαναληψ") ||
-    question.includes("διάβασ") ||
-    question.includes("διαβασ")
-  ) {
-    if (lang === "el") {
-      return `Ορίστε ένα ήρεμο πλάνο επανάληψης που μπορείς να προσαρμόσεις, ${firstName}:\n\n**Ημέρες 1–2:** Ξαναδιάβασε τις σημειώσεις σου και μετά γράψε μια σύνοψη μιας σελίδας από μνήμης.\n\n**Ημέρες 3–4:** Κάνε 20 λεπτά ασκήσεων κάθε μέρα. Διόρθωσέ τες με ειλικρίνεια και σημείωσε κάθε λάθος.\n\n**Ημέρα 5:** Επισκέψου μόνο τα θέματα που έκανες λάθος, με ενεργητική ανάκληση.\n\n**Ημέρα 6:** Λύσε ένα ολόκληρο παλιό διαγώνισμα με χρονόμετρο.\n\n**Ημέρα 7:** Ελαφριά επανάληψη, κοιμήσου νωρίς και απόφυγε να στριμώξεις νέα ύλη.\n\nΣτόχευσε σε τρία συγκεντρωμένα διαστήματα των 25 λεπτών την ημέρα αντί για μία μεγάλη συνεδρία. Θέλεις να προσθέσω αυτές τις συνεδρίες στο πρόγραμμα μελέτης σου;`;
-    }
-    return `Here's a calm revision plan you can adapt, ${firstName}:\n\n**Days 1–2:** Re-read your notes, then write a one-page summary from memory.\n\n**Days 3–4:** Do 20 minutes of practice questions each day. Mark them honestly and note every mistake.\n\n**Day 5:** Revisit only the topics you got wrong, using active recall.\n\n**Day 6:** Complete one full past paper under timed conditions.\n\n**Day 7:** Light review, sleep early, and avoid cramming new material.\n\nAim for three focused 25-minute blocks per day rather than one long session. Would you like me to add these sessions to your study planner?`;
-  }
-
-  if (
-    question.includes("war") ||
-    question.includes("history") ||
-    question.includes("πόλεμ") ||
-    question.includes("πολεμ") ||
-    question.includes("ιστορί") ||
-    question.includes("ιστορι")
-  ) {
-    if (lang === "el") {
-      return `Ένας χρήσιμος τρόπος να θυμάσαι τα αίτια του Α' Παγκοσμίου Πολέμου είναι το ακρωνύμιο **M.A.I.N.**, ${firstName}:\n\n• **Militarism (Μιλιταρισμός)** — κούρσα εξοπλισμών και αυξανόμενη επιρροή του στρατού.\n• **Alliances (Συμμαχίες)** — συνθήκες που έσυραν χώρες σε σύγκρουση.\n• **Imperialism (Ιμπεριαλισμός)** — ανταγωνισμός για αποικίες και επιρροή.\n• **Nationalism (Εθνικισμός)** — έντονη εθνική περηφάνια και ένταση στα Βαλκάνια.\n\nΗ άμεση αφορμή ήταν η δολοφονία του Αρχιδούκα Φραγκίσκου Φερδινάνδου στο Σαράγεβο το 1914. Τα βαθύτερα αίτια είχαν συσσωρευτεί για χρόνια. Θέλεις ένα χρονολόγιο της κρίσης του Ιουλίου;`;
-    }
-    return `A useful way to remember the causes of World War I is the acronym **M.A.I.N.**, ${firstName}:\n\n• **Militarism** — an arms race and growing military influence.\n• **Alliances** — treaties pulled countries into conflict.\n• **Imperialism** — competition for colonies and influence.\n• **Nationalism** — strong national pride and tension in the Balkans.\n\nThe immediate trigger was the assassination of Archduke Franz Ferdinand in Sarajevo in 1914. The deeper causes had been building for years. Would you like a timeline of the July Crisis?`;
-  }
-
-  if (lang === "el") {
-    return `Καλή ερώτηση, ${firstName}. Ένας καλός τρόπος να την προσεγγίσεις είναι να τη χωρίσεις σε τρία μέρη:\n\n**1. Τι ξέρεις ήδη;** Γράψε τις ιδέες για τις οποίες νιώθεις σίγουρος ή σίγουρη.\n\n**2. Ποια είναι η βασική έννοια;** Προσπάθησε να την εξηγήσεις σε μία πρόταση χωρίς να κοιτάξεις τις σημειώσεις σου.\n\n**3. Πού είναι το κενό;** Βρες το ακριβές σημείο που σου φαίνεται ασαφές και ρώτησε ειδικά γι' αυτό.\n\nΣε αυτή την επίδειξη μπορώ να δώσω μόνο δείγματα απαντήσεων, αλλά στην πλήρη εμπειρία του StudyAI ο καθηγητής σου θα απαντά στην ακριβή ερώτησή σου, θα λαμβάνει υπόψη την τάξη και το πρόγραμμα σπουδών σου και θα προσαρμόζει την εξήγηση σε εσένα.\n\nΠοιο μάθημα και θέμα θα ήθελες να εξερευνήσεις μετά;`;
-  }
-  return `That's a thoughtful question, ${firstName}. A good way to approach it is to break it into three parts:\n\n**1. What do you already know?** Write down the ideas you're confident about.\n\n**2. What is the core concept?** Try to explain it in one sentence without looking at your notes.\n\n**3. Where is the gap?** Identify the exact step that feels unclear, then ask about that step specifically.\n\nIn this demo I can only give sample answers, but in the full StudyAI experience your tutor would respond to your exact question, use your grade and curriculum, and adapt the explanation to you.\n\nWhat subject and topic would you like to explore next?`;
-}
-
 function FormattedMessage({ content }: { content: string }) {
   const parts = content.split("**");
   return (
@@ -211,18 +147,15 @@ export function TutorChat() {
       appendMessage(threadId, { id: uid("m"), role: "assistant", content: json.content, createdAt: clock() });
     } catch (e: any) {
       const msg = typeof e?.message === "string" ? e.message : "";
-      if (msg.includes("AI not configured")) {
-        appendMessage(threadId, { id: uid("m"), role: "assistant", content: demoReply(text, student.firstName, lang), createdAt: clock() });
-      } else {
-        appendMessage(threadId, {
-          id: uid("m"),
-          role: "assistant",
-          content: lang === "el"
-            ? `Συγγνώμη, δεν μπόρεσα να πάρω απάντηση από το AI αυτή τη στιγμή. ${msg ? `(${msg})` : "Δοκίμασε ξανά σε λίγο."}`
-            : `Sorry, I couldn't get an AI response right now. ${msg ? `(${msg})` : "Please try again in a moment."}`,
-          createdAt: clock(),
-        });
-      }
+      const code = msg.includes("AI not configured") ? "AI_NOT_CONFIGURED" : "AI_REQUEST_FAILED";
+      appendMessage(threadId, {
+        id: uid("m"),
+        role: "assistant",
+        content: lang === "el"
+          ? `Σφάλμα AI (${code}). ${msg || "Δεν ήταν δυνατή η απάντηση."}`
+          : `AI error (${code}). ${msg || "Could not get a response."}`,
+        createdAt: clock(),
+      });
     } finally {
       setTyping(false);
     }
