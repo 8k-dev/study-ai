@@ -255,8 +255,7 @@ export function LoginForm({ role }: { role: AuthRole }) {
         <p>
           {t("New to StudyAI?", "Πρώτη φορά στο StudyAI;")}{" "}
           <Link href="/register" className="font-semibold text-primary hover:underline">
-            {t("Activate your invitation", "Ενεργοποίησε την πρόσκλησή σου")}
-          </Link>
+            {t("Create an account", "Δημιούργησε λογαριασμό")}</Link>
         </p>
         <p>
           {t("Have a school code?", "Έχεις κωδικό σχολείου;")}{" "}

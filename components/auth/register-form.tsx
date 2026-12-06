@@ -80,11 +80,11 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
     event.preventDefault();
     setFormError("");
 
-    const nextErrors: Errors = {
+        const nextErrors: Errors = {
       firstName: validateRequired(firstName, t("First name", "Όνομα"), lang),
       lastName: validateRequired(lastName, t("Last name", "Επίθετο"), lang),
       email: validateEmail(email, lang),
-      code: validateAccessCode(code, lang),
+      code: code.trim() ? validateAccessCode(code, lang) : undefined,
       password: validatePassword(password, lang),
       confirm:
         confirm === password
@@ -93,8 +93,8 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
       terms: accepted
         ? undefined
         : t(
-            "Please accept the student terms to continue.",
-            "Αποδέξου τους όρους για μαθητές για να συνεχίσεις.",
+            "Please accept the terms to continue.",
+            "Αποδέξου τους όρους για να συνεχίσεις.",
           ),
     };
     setErrors(nextErrors);
@@ -111,7 +111,7 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
             data: {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
-              school_code: code,
+              ...(code.trim() ? { school_code: code.trim().toUpperCase() } : {}),
             },
             emailRedirectTo:
               typeof window !== "undefined" ? `${window.location.origin}/login` : undefined,
@@ -213,7 +213,7 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
           <Check className="size-3 text-success" aria-hidden="true" />
-          {t("Invitation", "Πρόσκληση")}
+          {t("Free account", "Δωρεάν λογαριασμός")}
         </span>
       </div>
 
@@ -306,12 +306,12 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
         </Field>
 
         <Field
-          label={t("School access code", "Κωδικός πρόσβασης σχολείου")}
+          label={t("School access code (optional)", "Κωδικός σχολείου (προαιρετικό)")}
           htmlFor="reg-code"
           error={errors.code}
           hint={t(
-            "Pre-filled from your invitation when available.",
-            "Συμπληρώνεται αυτόματα από την πρόσκλησή σου, όταν υπάρχει.",
+            "If your school gave you a code, enter it here. Otherwise you can skip this.",
+            "Αν το σχολείο σου σου έδωσε κωδικό, βάλε τον εδώ. Διαφορετικά μπορείς να το παραλείψεις.",
           )}
         >
           <Input
@@ -429,8 +429,8 @@ export function RegisterForm({ initialCode = "" }: RegisterFormProps) {
             />
             <label htmlFor="terms" className="text-[12px] leading-relaxed text-muted-foreground">
               {t(
-                "I accept the student terms and understand this Phase 1 build is a demonstration.",
-                "Αποδέχομαι τους όρους για μαθητές και κατανοώ ότι αυτή η έκδοση Phase 1 είναι επίδειξη.",
+                "I accept the terms and privacy notice.",
+                "Αποδέχομαι τους όρους και την πολιτική απορρήτου.",
               )}
             </label>
           </div>
