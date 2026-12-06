@@ -43,7 +43,7 @@ export function SettingsForm() {
 }
 
 function SettingsFields() {
-  const { student, updateStudent, resetStudent } = useStudent();
+  const { student, updateStudent, resetStudent, cloudSync } = useStudent();
   const { theme, setTheme } = useTheme();
   const isClient = useIsClient();
   const { t, lang, setLang } = useI18n();
@@ -70,12 +70,14 @@ function SettingsFields() {
   const [notifyWeeklyReport, setNotifyWeeklyReport] = useState(student.notifyWeeklyReport);
 
   const [errors, setErrors] = useState<Errors>({});
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<"local" | "cloud" | null>(null);
+  const [saveError, setSaveError] = useState("");
+  const [saving, setSaving] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
 
   useEffect(() => {
     if (!saved) return;
-    const timer = setTimeout(() => setSaved(false), 3000);
+    const timer = setTimeout(() => setSaved(null), 3000);
     return () => clearTimeout(timer);
   }, [saved]);
 
@@ -85,8 +87,9 @@ function SettingsFields() {
     if (!options.includes(grade)) setGrade(options[0]);
   }
 
-  function save(event: FormEvent<HTMLFormElement>) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSaveError("");
     const nextErrors: Errors = {};
     if (!firstName.trim()) nextErrors.firstName = t("First name is required.", "Το όνομα είναι υποχρεωτικό.");
     if (!lastName.trim()) nextErrors.lastName = t("Last name is required.", "Το επώνυμο είναι υποχρεωτικό.");
@@ -114,7 +117,8 @@ function SettingsFields() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    updateStudent({
+    setSaving(true);
+    const result = await updateStudent({
       firstName: firstName.trim(),
       lastName: lastName.trim(),
       level,
@@ -127,8 +131,17 @@ function SettingsFields() {
       notifyExams,
       notifyWeeklyReport,
     });
+    setSaving(false);
+
     if (language !== lang) setLang(language);
-    setSaved(true);
+
+    if (result.error) {
+      setSaveError(result.error);
+      setSaved(null);
+      return;
+    }
+
+    setSaved(result.savedToCloud ? "cloud" : "local");
   }
 
   function resetEverything() {
@@ -161,15 +174,17 @@ function SettingsFields() {
             ))}
           </ul>
         </div>
-        <div className="mt-3 rounded-2xl border border-warning/20 bg-warning-soft p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-warning">
-            {t("Demo mode", "Λειτουργία demo")}
+        <div className={cloudSync ? "mt-3 rounded-2xl border border-success/20 bg-success-soft p-3" : "mt-3 rounded-2xl border border-warning/20 bg-warning-soft p-3"}>
+          <p className={cloudSync ? "text-[10px] font-semibold uppercase tracking-[0.1em] text-success" : "text-[10px] font-semibold uppercase tracking-[0.1em] text-warning"}>
+            {cloudSync ? t("Cloud sync", "Συγχρονισμός cloud") : t("Demo mode", "Λειτουργία demo")}
           </p>
-          <p className="mt-1 text-[10.5px] leading-relaxed text-warning/90">
-            {t(
-              "Settings save to this browser only. No real authentication or cloud sync is active in Phase 1.",
-              "Οι ρυθμίσεις αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Δεν υπάρχει πραγματική ταυτοποίηση ή συγχρονισμός cloud στη Φάση 1.",
-            )}
+          <p className={cloudSync ? "mt-1 text-[10.5px] leading-relaxed text-success/90" : "mt-1 text-[10.5px] leading-relaxed text-warning/90"}>
+            {cloudSync
+              ? t("Your settings are saved to your Supabase account.", "Οι ρυθμίσεις σου αποθηκεύονται στον λογαριασμό σου στο Supabase.")
+              : t(
+                  "Settings save to this browser only. No real authentication or cloud sync is active in Phase 1.",
+                  "Οι ρυθμίσεις αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Δεν υπάρχει πραγματική ταυτοποίηση ή συγχρονισμός cloud στη Φάση 1.",
+                )}
           </p>
         </div>
       </nav>
@@ -587,10 +602,16 @@ function SettingsFields() {
         <div className="sticky bottom-[76px] z-20 lg:bottom-4">
           <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-lift backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              {saved ? (
+              {saveError ? (
+                <p role="status" className="text-[12px] font-semibold text-danger">
+                  {t("Could not save to cloud: ", "Δεν αποθηκεύτηκε στο cloud: ")}{saveError}
+                </p>
+              ) : saved ? (
                 <p role="status" className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-success">
                   <Check className="size-3.5" aria-hidden="true" />
-                  {t("Preferences saved to this browser", "Οι προτιμήσεις αποθηκεύτηκαν σε αυτόν τον browser")}
+                  {saved === "cloud"
+                    ? t("Saved to your account", "Αποθηκεύτηκε στον λογαριασμό σου")
+                    : t("Preferences saved to this browser", "Οι προτιμήσεις αποθηκεύτηκαν σε αυτόν τον browser")}
                 </p>
               ) : (
                 <p className="text-[11.5px] leading-relaxed text-muted-foreground">
@@ -598,9 +619,9 @@ function SettingsFields() {
                 </p>
               )}
             </div>
-            <Button type="submit" className="shrink-0">
+            <Button type="submit" className="shrink-0" loading={saving}>
               <Save className="size-4" aria-hidden="true" />
-              {t("Save changes", "Αποθήκευση αλλαγών")}
+              {saving ? t("Saving...", "Αποθήκευση...") : t("Save changes", "Αποθήκευση αλλαγών")}
             </Button>
           </div>
         </div>

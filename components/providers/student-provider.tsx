@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
@@ -18,9 +18,10 @@ const STUDENT_KEY = "studyai.student-profile";
 
 interface StudentContextValue {
   student: Student;
-  updateStudent: (updates: Partial<Student>) => void;
+  updateStudent: (updates: Partial<Student>) => Promise<{ savedToCloud: boolean; error?: string }>;
   resetStudent: () => void;
   hydrated: boolean;
+  cloudSync: boolean;
 }
 
 const StudentContext = createContext<StudentContextValue | null>(null);
@@ -41,6 +42,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const base = useMemo(() => getDemoStudent(lang), [lang]);
   const [student, setStudent] = useState<Student>(base);
   const [hydrated, setHydrated] = useState(false);
+  const [cloudSync, setCloudSync] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -49,11 +51,15 @@ export function StudentProvider({ children }: { children: ReactNode }) {
       try {
         const res = await fetch("/api/profile", { cache: "no-store" });
         if (res.ok) {
-          const json = (await res.json()) as { profile?: ProfileRow | null; configured?: boolean };
-          if (!cancelled && json.configured && json.profile) {
-            setStudent(profileToStudent(json.profile, base));
-            setHydrated(true);
-            return;
+          const json = (await res.json()) as { profile?: ProfileRow | null; configured?: boolean; authenticated?: boolean };
+          if (!cancelled && json.configured && json.authenticated) {
+            setCloudSync(true);
+            if (json.profile) {
+              setStudent(profileToStudent(json.profile, base));
+              setHydrated(true);
+              return;
+            }
+            // configured but no profile row yet - keep local/demo and still mark hydrated
           }
         }
       } catch {
@@ -80,18 +86,35 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateStudent = useCallback(
-    (updates: Partial<Student>) => {
+    async (updates: Partial<Student>) => {
+      let nextValue: Student | null = null;
       setStudent((current) => {
-        const next = { ...current, ...updates };
-        persist(next);
-        // Fire-and-forget persist to Supabase when configured/logged in.
-        void fetch("/api/profile", {
+        nextValue = { ...current, ...updates };
+        persist(nextValue);
+        return nextValue;
+      });
+
+      try {
+        const res = await fetch("/api/profile", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(updates),
-        }).catch(() => {});
-        return next;
-      });
+        });
+        const json = (await res.json().catch(() => ({}))) as { configured?: boolean; error?: string; profile?: ProfileRow | null };
+        if (!res.ok) {
+          if (res.status === 401) return { savedToCloud: false };
+          return { savedToCloud: false, error: json.error || "Failed to save" };
+        }
+        if (json.configured && json.profile) {
+          setCloudSync(true);
+          // Sync back any server-normalized values.
+          setStudent((current) => profileToStudent(json.profile as ProfileRow, current));
+          return { savedToCloud: true };
+        }
+        return { savedToCloud: false };
+      } catch {
+        return { savedToCloud: false, error: "Network error" };
+      }
     },
     [persist],
   );
@@ -106,8 +129,8 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   }, [base]);
 
   const value = useMemo(
-    () => ({ student, updateStudent, resetStudent, hydrated }),
-    [student, updateStudent, resetStudent, hydrated],
+    () => ({ student, updateStudent, resetStudent, hydrated, cloudSync }),
+    [student, updateStudent, resetStudent, hydrated, cloudSync],
   );
 
   return <StudentContext.Provider value={value}>{children}</StudentContext.Provider>;
