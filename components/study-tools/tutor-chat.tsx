@@ -186,7 +186,7 @@ export function TutorChat() {
   async function send(raw?: string) {
     const text = (raw ?? input).trim();
     if (!text) {
-      setError(t("Type a question before sending.", "????? ??? ??????? ???? ??? ????????."));
+      setError(t("Type a question before sending.", "Γράψε μια ερώτηση πριν την αποστολή."));
       inputRef.current?.focus();
       return;
     }

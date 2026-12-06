@@ -206,13 +206,13 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <CircleUserRound className="size-4 text-primary" aria-hidden="true" />
-              {t("Profile", "??????")}
+              {t("Profile", "Προφίλ")}
             </CardTitle>
-            <CardDescription>{t("How your name appears across StudyAI.", "??? ??????????? ?? ????? ??? ??? StudyAI.")}</CardDescription>
+            <CardDescription>{t("How your name appears across StudyAI.", "Πώς εμφανίζεται το όνομά σου στο StudyAI.")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={t("First name", "?????")} htmlFor="settings-first" error={errors.firstName}>
+              <Field label={t("First name", "Όνομα")} htmlFor="settings-first" error={errors.firstName}>
                 <Input
                   id="settings-first"
                   autoComplete="given-name"
@@ -225,7 +225,7 @@ function SettingsFields() {
                   maxLength={40}
                 />
               </Field>
-              <Field label={t("Last name", "???????")} htmlFor="settings-last" error={errors.lastName}>
+              <Field label={t("Last name", "Επώνυμο")} htmlFor="settings-last" error={errors.lastName}>
                 <Input
                   id="settings-last"
                   autoComplete="family-name"
@@ -239,10 +239,10 @@ function SettingsFields() {
                 />
               </Field>
             </div>
-            <Field label={t("Email address", "????????? email")} htmlFor="settings-email" hint={t("Managed by your school in Phase 2.", "????????????? ??? ?? ??????? ??? ??? ???? 2.")}>
+            <Field label={t("Email address", "Διεύθυνση email")} htmlFor="settings-email" hint={t("Managed by your school in Phase 2.", "Διαχειρίζεται από το σχολείο σου στη Φάση 2.")}>
               <Input id="settings-email" value={student.email} readOnly disabled />
             </Field>
-            <Field label={t("School", "???????")} htmlFor="settings-school" hint={t("Contact your school administrator to change this.", "???????????? ?? ??? ??????????? ??? ???????? ??? ??? ?? ?? ????????.")}>
+            <Field label={t("School", "Σχολείο")} htmlFor="settings-school" hint={t("Contact your school administrator to change this.", "Επικοινώνησε με τον διαχειριστή του σχολείου σου για να το αλλάξεις.")}>
               <Input id="settings-school" value={student.school} readOnly disabled />
             </Field>
           </CardContent>
@@ -252,16 +252,16 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <GraduationCap className="size-4 text-primary" aria-hidden="true" />
-              {t("Education", "??????????")}
+              {t("Education", "Εκπαίδευση")}
             </CardTitle>
             <CardDescription>
-                {t("StudyAI tailors every explanation, quiz and summary to this profile.", "?? StudyAI ??????????? ???? ???????, ????? ??? ?????? ?? ???? ?? ??????.")}
+                {t("StudyAI tailors every explanation, quiz and summary to this profile.", "Το StudyAI προσαρμόζει κάθε εξήγηση, κουίζ και σύνοψη σε αυτό το προφίλ.")}
               </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <fieldset>
               <legend className="mb-2 text-[13px] font-medium text-foreground/90">
-                {t("School level", "??????? ???????????")}
+                {t("School level", "Επίπεδο εκπαίδευσης")}
               </legend>
               <div className="grid gap-2 sm:grid-cols-3">
                 {EDUCATION_LEVELS.map((option) => (
@@ -300,7 +300,7 @@ function SettingsFields() {
                   ))}
                 </Select>
               </Field>
-              <Field label={t("App language", "?????? ?????????")} htmlFor="settings-language">
+              <Field label={t("App language", "Γλώσσα εφαρμογής")} htmlFor="settings-language">
                 <Select
                   id="settings-language"
                   value={language}
@@ -318,7 +318,7 @@ function SettingsFields() {
             <fieldset>
               <legend className="mb-2 flex items-center gap-1.5 text-[13px] font-medium text-foreground/90">
                 <Languages className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                {t("Curriculum", "????????? ???????")}
+                {t("Curriculum", "Αναλυτικό πρόγραμμα")}
               </legend>
               <div className="grid gap-2 sm:grid-cols-2">
                 {CURRICULA.map((option) => (
@@ -363,16 +363,16 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <Target className="size-4 text-primary" aria-hidden="true" />
-              {t("Study goals", "?????? ???????")}
+              {t("Study goals", "Στόχοι μελέτης")}
             </CardTitle>
             <CardDescription>
-                {t("Small, consistent sessions beat long cramming. Set something realistic.", "??????, ???????? ????????? ?????? ?? ???????? ??? ?????????? ???????. ???? ???? ?????????? ?????.")}
+                {t("Small, consistent sessions beat long cramming. Set something realistic.", "Μικρές, σταθερές συνεδρίες νικούν το διάβασμα της τελευταίας στιγμής. Βάλε έναν ρεαλιστικό στόχο.")}
               </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field
-                label={t("Daily goal (minutes)", "????????? ?????? (?????)")}
+                label={t("Daily goal (minutes)", "Ημερήσιος στόχος (λεπτά)")}
                 htmlFor="settings-daily"
                 error={errors.dailyGoalMinutes}
               >
@@ -391,7 +391,7 @@ function SettingsFields() {
                 />
               </Field>
               <Field
-                label={t("Weekly goal (minutes)", "???????????? ?????? (?????)")}
+                label={t("Weekly goal (minutes)", "Εβδομαδιαίος στόχος (λεπτά)")}
                 htmlFor="settings-weekly"
                 error={errors.weeklyGoalMinutes}
               >
@@ -444,11 +444,11 @@ function SettingsFields() {
 
             <div className="rounded-xl bg-muted/60 p-3">
               <p className="text-[11px] leading-relaxed text-muted-foreground">
-                {t("Today you've studied", "?????? ????? ?????????")}{" "}
+                {t("Today you've studied", "Σήμερα μελέτησες")}{" "}
                 <span className="font-semibold text-foreground">
                   {minutesLabel(student.minutesStudiedToday, lang)}
                 </span>{" "}
-                {t("towards a", "???? ?????")}{" "}
+                {t("towards a", "από στόχο")}{" "}
                 <span className="font-semibold text-foreground">
                   {minutesLabel(Number(daily) || student.dailyGoalMinutes, lang)}
                 </span>
@@ -462,32 +462,32 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <BellRing className="size-4 text-primary" aria-hidden="true" />
-              {t("Notifications", "????????????")}
+              {t("Notifications", "Ειδοποιήσεις")}
             </CardTitle>
             <CardDescription>
-                {t("Choose what StudyAI should nudge you about. Delivery is not active in this demo.", "??????? ??? ?? ?????? ?? ?? ??????????? ?? StudyAI. ? ???????? ??? ????? ?????? ?? ???? ?? demo.")}
+                {t("Choose what StudyAI should nudge you about. Delivery is not active in this demo.", "Επίλεξε για τι θέλεις να σε υπενθυμίζει το StudyAI. Η αποστολή δεν είναι ενεργή σε αυτό το demo.")}
               </CardDescription>
           </CardHeader>
           <CardContent className="divide-y divide-border">
             {[
               {
                 id: "notify-homework",
-                title: t("Homework reminders", "???????????? ????????"),
-                description: t("A gentle reminder the day before something is due.", "??? ???? ?????????? ??? ??????????? ???? ??? ??? ?????????."),
+                title: t("Homework reminders", "Υπενθυμίσεις εργασιών"),
+                description: t("A gentle reminder the day before something is due.", "Μια ήπια υπενθύμιση την προηγούμενη μέρα από την προθεσμία."),
                 checked: notifyHomework,
                 onChange: setNotifyHomework,
               },
               {
                 id: "notify-exams",
-                title: t("Exam countdowns", "?????????? ??????? ?????????????"),
-                description: t("Study suggestions as an exam gets closer.", "????????? ??????? ????? ????????? ??? ??????????."),
+                title: t("Exam countdowns", "Αντίστροφη μέτρηση εξετάσεων"),
+                description: t("Study suggestions as an exam gets closer.", "Προτάσεις μελέτης καθώς πλησιάζει μια εξέταση."),
                 checked: notifyExams,
                 onChange: setNotifyExams,
               },
               {
                 id: "notify-weekly",
-                title: t("Weekly progress report", "??????????? ??????? ???????"),
-                description: t("A short Sunday summary of your study patterns.", "??? ??????? ?????? ???? ??????? ??? ??? ????????? ??????? ???."),
+                title: t("Weekly progress report", "Εβδομαδιαία αναφορά προόδου"),
+                description: t("A short Sunday summary of your study patterns.", "Μια σύντομη κυριακάτικη σύνοψη της μελέτης σου."),
                 checked: notifyWeeklyReport,
                 onChange: setNotifyWeeklyReport,
               },
@@ -517,16 +517,16 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <Sun className="size-4 text-primary" aria-hidden="true" />
-              {t("Appearance", "????????")}
+              {t("Appearance", "Εμφάνιση")}
             </CardTitle>
-            <CardDescription>{t("StudyAI follows your system by default.", "?? StudyAI ????????? ?? ??????? ??? ??? ??????????.")}</CardDescription>
+            <CardDescription>{t("StudyAI follows your system by default.", "Το StudyAI ακολουθεί το σύστημα σου από προεπιλογή.")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-2 sm:grid-cols-3">
               {[
-                { value: "light", label: t("Light", "???????"), icon: Sun },
-                { value: "dark", label: t("Dark", "????????"), icon: Moon },
-                { value: "system", label: t("System", "???????"), icon: Laptop },
+                { value: "light", label: t("Light", "Φωτεινό"), icon: Sun },
+                { value: "dark", label: t("Dark", "Σκοτεινό"), icon: Moon },
+                { value: "system", label: t("System", "Σύστημα"), icon: Laptop },
               ].map((option) => {
                 const active = isClient && theme === option.value;
                 return (
@@ -556,15 +556,15 @@ function SettingsFields() {
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
-              {t("Data & privacy", "???????? & ????????")}
+              {t("Data & privacy", "Δεδομένα & απόρρητο")}
             </CardTitle>
             <CardDescription>
-                {t("Everything in Phase 1 stays in your browser. Nothing is uploaded.", "??? ??? ???? 1 ?????? ??? ????????? ?????????? ???. ?????? ??? ?????????.")}
+                {t("Everything in Phase 1 stays in your browser. Nothing is uploaded.", "Όλα στη Φάση 1 μένουν στον browser σου. Τίποτα δεν ανεβαίνει.")}
               </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Alert variant="info" title={t("Demo data only", "???? ???????? demo")}>
-                {t("Your profile, planner and homework progress are stored in this browser's local storage. Clearing site data resets everything.", "?? ??????, ?? ????????? ??? ? ??????? ??? ???????? ??? ????????????? ??? local storage ????? ??? ???????????? ??????????. ? ?????????? ????????? ?? ?????????? ???.")}
+            <Alert variant="info" title={t("Demo data only", "Μόνο δεδομένα demo")}>
+                {t("Your profile, planner and homework progress are stored in this browser's local storage. Clearing site data resets everything.", "Το προφίλ, το πρόγραμμα και η πρόοδος εργασιών σου αποθηκεύονται στο local storage αυτού του browser. Η εκκαθάριση δεδομένων τα επαναφέρει όλα.")}
               </Alert>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button
@@ -574,11 +574,11 @@ function SettingsFields() {
                 className="text-danger hover:bg-danger-soft sm:w-auto"
               >
                 <RotateCcw className="size-4" aria-hidden="true" />
-                {t("Reset demo data", "????????? ????????? demo")}
+                {t("Reset demo data", "Επαναφορά δεδομένων demo")}
               </Button>
               <Button type="button" variant="ghost" disabled className="sm:w-auto">
                 <Trash2 className="size-4" aria-hidden="true" />
-                {t("Delete account (Phase 2)", "???????? ??????????? (???? 2)")}
+                {t("Delete account (Phase 2)", "Διαγραφή λογαριασμού (Φάση 2)")}
               </Button>
             </div>
           </CardContent>
@@ -590,17 +590,17 @@ function SettingsFields() {
               {saved ? (
                 <p role="status" className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-success">
                   <Check className="size-3.5" aria-hidden="true" />
-                  {t("Preferences saved to this browser", "?? ??????????? ????????????? ?? ???? ?? ????????? ??????????")}
+                  {t("Preferences saved to this browser", "Οι προτιμήσεις αποθηκεύτηκαν σε αυτόν τον browser")}
                 </p>
               ) : (
                 <p className="text-[11.5px] leading-relaxed text-muted-foreground">
-                  {t("Changes apply to your dashboard immediately after saving.", "?? ??????? ???????????? ???? ?????? ??????? ?????? ???? ??? ??????????.")}
+                  {t("Changes apply to your dashboard immediately after saving.", "Οι αλλαγές εφαρμόζονται στον πίνακα ελέγχου αμέσως μετά την αποθήκευση.")}
                 </p>
               )}
             </div>
             <Button type="submit" className="shrink-0">
               <Save className="size-4" aria-hidden="true" />
-              {t("Save changes", "?????????? ???????")}
+              {t("Save changes", "Αποθήκευση αλλαγών")}
             </Button>
           </div>
         </div>
@@ -609,22 +609,22 @@ function SettingsFields() {
       <Dialog
         open={resetOpen}
         onOpenChange={setResetOpen}
-        title={t("Reset all demo data?", "????????? ???? ??? ????????? demo;")}
-        description={t("This clears your profile preferences, planner tasks and homework ticks, then reloads the workspace.", "???? ????????? ??? ??????????? ??????, ??? ???????? ??? ???????????? ??? ??? ????????? ????????, ??? ???? ???????? ???? ??? ???? ????????.")}
+        title={t("Reset all demo data?", "Επαναφορά όλων των δεδομένων demo;")}
+        description={t("This clears your profile preferences, planner tasks and homework ticks, then reloads the workspace.", "Αυτό καθαρίζει τις προτιμήσεις προφίλ, τις εργασίες προγράμματος και την πρόοδο εργασιών, και μετά φορτώνει ξανά τον χώρο εργασίας.")}
         footer={
           <>
             <Button variant="ghost" onClick={() => setResetOpen(false)}>
-              {t("Cancel", "???????")}
+              {t("Cancel", "Ακύρωση")}
             </Button>
             <Button variant="danger" onClick={resetEverything}>
               <RotateCcw className="size-4" aria-hidden="true" />
-              {t("Reset everything", "????????? ????")}
+              {t("Reset everything", "Επαναφορά όλων")}
             </Button>
           </>
         }
       >
         <p className="text-[12px] leading-relaxed text-muted-foreground">
-          {t("This is the quickest way to see StudyAI's default sample student again. It does not affect any real account because none exists in this demo.", "????? ????? ? ??? ???????? ?????? ?? ???? ???? ??? ????????????? ?????? ?????? ??? StudyAI. ??? ????????? ??????? ?????????? ??????????, ????? ??? ??????? ?? ???? ?? demo.")}
+          {t("This is the quickest way to see StudyAI's default sample student again. It does not affect any real account because none exists in this demo.", "Αυτός είναι ο πιο γρήγορος τρόπος να δεις ξανά τον προεπιλεγμένο μαθητή demo του StudyAI. Δεν επηρεάζει κανέναν πραγματικό λογαριασμό γιατί δεν υπάρχει σε αυτό το demo.")}
         </p>
       </Dialog>
     </form>

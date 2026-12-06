@@ -52,12 +52,12 @@ export function InstallGate({ children }: { children: React.ReactNode }) {
           <Download className="size-7" />
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight">
-          {t("Install StudyAI to continue", "??????????? ?? StudyAI ??? ?? ??????????")}
+          {t("Install StudyAI to continue", "Εγκατάστησε το StudyAI για να συνεχίσεις")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {t(
             "On mobile, StudyAI is available as an installed app. Install it to open the website.",
-            "??? ??????, ?? StudyAI ????? ????????? ?? ????????????? ????????. ??????????? ?? ??? ?? ???????? ??? ????????."
+            "Στο κινητό, το StudyAI είναι διαθέσιμο ως εγκατεστημένη εφαρμογή. Εγκατέστησέ το για να ανοίξεις τον ιστότοπο."
           )}
         </p>
 
@@ -65,22 +65,22 @@ export function InstallGate({ children }: { children: React.ReactNode }) {
           <div className="rounded-2xl border border-border bg-muted/40 p-4">
             <p className="flex items-center gap-2 text-sm font-semibold"><Smartphone className="size-4 text-primary" /> iPhone / iPad (Safari)</p>
             <ol className="mt-2 list-decimal pl-5 text-sm text-muted-foreground space-y-1">
-              <li>{t("Tap the Share button.", "???? ?? ?????? Share.")}</li>
-              <li>{t("Select ?Add to Home Screen?.", "??????? ?Add to Home Screen?.")}</li>
-              <li>{t("Open StudyAI from your Home Screen.", "?????? ?? StudyAI ??? ??? ?????? ?????.")}</li>
+              <li>{t("Tap the Share button.", "Πάτα το κουμπί Share.")}</li>
+              <li>{t("Select ?Add to Home Screen?.", "Επίλεξε «Add to Home Screen».")}</li>
+              <li>{t("Open StudyAI from your Home Screen.", "Άνοιξε το StudyAI από την αρχική οθόνη.")}</li>
             </ol>
           </div>
           <div className="rounded-2xl border border-border bg-muted/40 p-4">
             <p className="flex items-center gap-2 text-sm font-semibold"><Smartphone className="size-4 text-primary" /> Android (Chrome)</p>
             <ol className="mt-2 list-decimal pl-5 text-sm text-muted-foreground space-y-1">
-              <li>{t("Open browser menu (?).", "?????? ?? ????? ??? browser (?).")}</li>
-              <li>{t("Tap ?Install app? or ?Add to Home screen?.", "???? ?Install app? ? ?Add to Home screen?.")}</li>
-              <li>{t("Open the installed app.", "?????? ??? ????????????? ????????.")}</li>
+              <li>{t("Open browser menu (?).", "Άνοιξε το μενού του browser (⋮).")}</li>
+              <li>{t("Tap ?Install app? or ?Add to Home screen?.", "Πάτα «Install app» ή «Add to Home screen».")}</li>
+              <li>{t("Open the installed app.", "Άνοιξε την εγκατεστημένη εφαρμογή.")}</li>
             </ol>
           </div>
           <div className="rounded-2xl border border-border bg-muted/40 p-4">
-            <p className="flex items-center gap-2 text-sm font-semibold"><Monitor className="size-4 text-primary" /> {t("Desktop", "???????????")}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{t("Desktop access is allowed normally.", "? ???????? ??? ?????????? ??????????? ????????.")}</p>
+            <p className="flex items-center gap-2 text-sm font-semibold"><Monitor className="size-4 text-primary" /> {t("Desktop", "Υπολογιστής")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("Desktop access is allowed normally.", "Η πρόσβαση από υπολογιστή επιτρέπεται κανονικά.")}</p>
           </div>
         </div>
       </div>

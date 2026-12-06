@@ -233,7 +233,7 @@ export function HomeworkHelper() {
     setCopied(false);
     setAiExplanation("");
     if (!question.trim() && !image && !document) {
-      setError(t("Add a question, a photo or a file so StudyAI has something to work with.", "???????? ??? ???????, ?????????? ? ?????? ???? ?? StudyAI ?? ???? ?????."));
+      setError(t("Add a question, a photo or a file so StudyAI has something to work with.", "Πρόσθεσε μια ερώτηση, φωτογραφία ή αρχείο ώστε το StudyAI να έχει υλικό."));
       return;
     }
     setLoading(true);
@@ -449,9 +449,9 @@ export function HomeworkHelper() {
                   <Lightbulb className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[12.5px] font-semibold">{aiExplanation ? t("AI explanation", "??????? AI") : "Factorising a quadratic"}</p>
+                  <p className="text-[12.5px] font-semibold">{aiExplanation ? t("AI explanation", "Εξήγηση AI") : "Factorising a quadratic"}</p>
                   <p className="text-[10px] text-muted-foreground">
-                    {aiExplanation ? t("Generated for your question", "????????????? ??? ??? ??????? ???") : "Worked method ? sample structure"}
+                    {aiExplanation ? t("Generated for your question", "Δημιουργήθηκε για την ερώτησή σου") : "Worked method ? sample structure"}
                   </p>
                 </div>
               </div>
