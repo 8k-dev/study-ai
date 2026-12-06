@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -17,6 +17,7 @@ export function ForgotPasswordForm() {
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [demo, setDemo] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +35,7 @@ export function ForgotPasswordForm() {
           {
             redirectTo:
               typeof window !== "undefined"
-                ? `${window.location.origin}/login`
+                ? `${window.location.origin}/auth/callback?next=/reset-password`
                 : undefined,
           },
         );
@@ -42,8 +43,10 @@ export function ForgotPasswordForm() {
           setFormError(resetError.message);
           return;
         }
+        setDemo(false);
       } else {
         await new Promise((resolve) => setTimeout(resolve, 900));
+        setDemo(true);
       }
       setSent(true);
     } catch {
@@ -63,25 +66,27 @@ export function ForgotPasswordForm() {
           {t("Check your email", "Έλεγξε το email σου")}
         </h1>
         <p className="mx-auto mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-          {t("If an account exists for", "Αν υπάρχει λογαριασμός για το")}{" "}
+          {t("If an account exists for", "Αν υπάρχει λογαριασμός για")}{" "}
           <span className="font-medium text-foreground">{email}</span>
           {t(
             ", you will receive a password reset link shortly.",
-            ", θα λάβεις σύντομα σύνδεσμο επαναφοράς κωδικού.",
+            ", θα λάβεις σύνδεσμο επαναφοράς κωδικού σύντομα.",
           )}
         </p>
-        <p className="mt-4 rounded-xl bg-warning-soft p-3 text-[11px] leading-relaxed text-warning">
-          {t(
-            "Demo mode: no email is actually sent until Supabase is configured.",
-            "Λειτουργία demo: δεν αποστέλλεται πραγματικό email μέχρι να ρυθμιστεί το Supabase.",
-          )}
-        </p>
+        {demo ? (
+          <p className="mt-4 rounded-xl bg-warning-soft p-3 text-[11px] leading-relaxed text-warning">
+            {t(
+              "Demo mode: no email is actually sent until Supabase is configured.",
+              "Λειτουργία demo: δεν αποστέλλεται email μέχρι να ρυθμιστεί το Supabase.",
+            )}
+          </p>
+        ) : null}
         <Link
           href="/login"
           className="mt-6 inline-flex items-center gap-2 text-[12.5px] font-semibold text-primary hover:underline"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
-          {t("Back to sign in", "Επιστροφή στη σύνδεση")}
+          {t("Back to sign in", "Πίσω στη σύνδεση")}
         </Link>
       </div>
     );
@@ -93,26 +98,25 @@ export function ForgotPasswordForm() {
         <Mail className="size-5" aria-hidden="true" />
       </span>
       <h1 className="mt-5 font-display text-[26px] font-bold tracking-[-0.035em]">
-        {t("Reset your password", "Επαναφορά κωδικού πρόσβασης")}
+        {t("Reset your password", "Επαναφορά κωδικού")}
       </h1>
       <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
         {t(
           "Enter the email address linked to your StudyAI account and we'll send you a secure reset link.",
-          "Γράψε τη διεύθυνση email που είναι συνδεδεμένη με τον λογαριασμό σου στο StudyAI και θα σου στείλουμε έναν ασφαλή σύνδεσμο επαναφοράς.",
+          "Βάλε το email του λογαριασμού σου στο StudyAI και θα σου στείλουμε σύνδεσμο επαναφοράς.",
         )}
       </p>
 
-      <div className="mt-6">
-        <Alert
-          variant="info"
-          title={t("Frontend-only in Phase 1", "Μόνο frontend στην Phase 1")}
-        >
-          {t(
-            "The reset flow is prepared for Supabase. In demo mode no email is sent and no account is checked.",
-            "Η ροή επαναφοράς είναι έτοιμη για το Supabase. Στη λειτουργία demo δεν αποστέλλεται email και δεν ελέγχεται κανένας λογαριασμός.",
-          )}
-        </Alert>
-      </div>
+      {!getSupabaseBrowserClient() ? (
+        <div className="mt-6">
+          <Alert variant="info" title={t("Demo mode", "Λειτουργία demo")}>
+            {t(
+              "Supabase is not configured, so no reset email will be sent.",
+              "Το Supabase δεν έχει ρυθμιστεί, οπότε δεν θα σταλεί email επαναφοράς.",
+            )}
+          </Alert>
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         {formError ? <Alert variant="danger">{formError}</Alert> : null}
@@ -144,7 +148,7 @@ export function ForgotPasswordForm() {
         </Field>
         <Button type="submit" size="lg" loading={loading} className="w-full">
           {loading
-            ? t("Sending link…", "Αποστολή συνδέσμου…")
+            ? t("Sending link...", "Αποστολή συνδέσμου...")
             : t("Send reset link", "Αποστολή συνδέσμου επαναφοράς")}
         </Button>
       </form>
@@ -154,7 +158,7 @@ export function ForgotPasswordForm() {
         className="mt-6 inline-flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        {t("Back to sign in", "Επιστροφή στη σύνδεση")}
+        {t("Back to sign in", "Πίσω στη σύνδεση")}
       </Link>
     </div>
   );
