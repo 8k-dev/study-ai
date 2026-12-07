@@ -4,17 +4,15 @@ export function isAiConfigured() {
   return Boolean(process.env.OPENROUTER_API_KEY);
 }
 
-export async function chatCompletion(messages: { role: "system" | "user" | "assistant"; content: string }[], opts?: { temperature?: number; maxTokens?: number }) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) throw new Error("AI not configured");
+type Msg = { role: "system" | "user" | "assistant"; content: string };
 
-  const model = process.env.OPENROUTER_MODEL || "openrouter/free";
+async function callOpenRouter(apiKey: string, model: string, messages: Msg[], opts?: { temperature?: number; maxTokens?: number }, extra?: Record<string, unknown>) {
   const res = await fetch(OPENROUTER_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
-      "HTTP-Referer": "http://localhost:3000",
+      "HTTP-Referer": "https://studyai-edu.vercel.app",
       "X-Title": "StudyAI",
     },
     body: JSON.stringify({
@@ -22,6 +20,7 @@ export async function chatCompletion(messages: { role: "system" | "user" | "assi
       messages,
       temperature: opts?.temperature ?? 0.4,
       max_tokens: opts?.maxTokens ?? 900,
+      ...(extra || {}),
     }),
   });
 
@@ -36,9 +35,28 @@ export async function chatCompletion(messages: { role: "system" | "user" | "assi
   if (Array.isArray(content)) {
     content = content.map((p: any) => (typeof p === "string" ? p : p?.text ?? "")).join("");
   }
-  if (typeof content !== "string" || !content.trim()) {
-    // Some reasoning models may return empty content when max_tokens is too low.
-    throw new Error("Empty AI response");
+  return typeof content === "string" ? content.trim() : "";
+}
+
+export async function chatCompletion(messages: Msg[], opts?: { temperature?: number; maxTokens?: number }) {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) throw new Error("AI not configured");
+
+  const model = process.env.OPENROUTER_MODEL || "openrouter/free";
+
+  // First attempt.
+  let content = await callOpenRouter(apiKey, model, messages, opts);
+
+  // Retry once if model returned empty content (can happen with reasoning-only responses).
+  if (!content) {
+    content = await callOpenRouter(apiKey, model, messages, { ...opts, maxTokens: Math.max(opts?.maxTokens ?? 900, 900) }, { reasoning: { exclude: true } });
   }
-  return content.trim();
+
+  // Final fallback to a stable free model if router gave an empty response.
+  if (!content && model === "openrouter/free") {
+    content = await callOpenRouter(apiKey, "particle-ai/particle-1:free", messages, opts);
+  }
+
+  if (!content) throw new Error("Empty AI response");
+  return content;
 }
